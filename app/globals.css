@@ -1,26 +1,152 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-fundo: #0f0c09;
+  --color-painel: #1b1610;
+  --color-painel-2: #251e16;
+  --color-borda: #3a2f22;
+  --color-texto: #f7efe3;
+  --color-apagado: #b3a48f;
+  --color-pipoca: #ffc23d;
+  --color-laranja: #ff8a1f;
+  --color-sim: #22c55e;
+  --color-nao: #ef4444;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-corpo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-titulo), var(--font-corpo), ui-sans-serif, system-ui, sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --animate-surgir: surgir 0.35s ease-out both;
+  --animate-pular: pular 0.6s cubic-bezier(0.28, 0.84, 0.42, 1) both;
+  --animate-tremer: tremer 0.5s ease-in-out both;
+  --animate-pulsar: pulsar 1.2s ease-in-out infinite;
+  --animate-crescer: crescer 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-explodir: explodir 0.6s ease-out both;
+
+  @keyframes surgir {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes pular {
+    0% {
+      transform: scale(0.3);
+      opacity: 0;
+    }
+    60% {
+      transform: scale(1.12);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes tremer {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    20%,
+    60% {
+      transform: translateX(-6px) rotate(-2deg);
+    }
+    40%,
+    80% {
+      transform: translateX(6px) rotate(2deg);
+    }
+  }
+  @keyframes pulsar {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.06);
+    }
+  }
+  @keyframes crescer {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes explodir {
+    0% {
+      transform: scale(0.2) rotate(-20deg);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1.4) rotate(8deg);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1) rotate(0);
+    }
   }
 }
 
+:root {
+  color-scheme: dark;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-fundo);
+  color: var(--color-texto);
+  overscroll-behavior-y: none;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Carta que vira (CartaVirada) */
+.carta-cena {
+  perspective: 1200px;
+}
+.carta-miolo {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+.carta-miolo[data-virada="true"] {
+  transform: rotateY(180deg);
+}
+.carta-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.carta-verso {
+  transform: rotateY(180deg);
+}
+
+.texto-pipoca {
+  background: linear-gradient(90deg, var(--color-pipoca), var(--color-laranja));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
