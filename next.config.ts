@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // gera .next/standalone com um server.js enxuto pra imagem Docker
+  output: "standalone",
   experimental: {
     agentFeedback: true,
   },

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useState, type ReactNode } from "react";
 import { catalogo } from "@/games/catalogo";
 import { acoes, useEstado } from "@/lib/store";
 import { cn } from "@/lib/util";
@@ -11,7 +11,8 @@ const principais = [
   { href: "/", rotulo: "Início", emoji: "🏠" },
   { href: "/jogadores", rotulo: "Jogadores", emoji: "👥" },
   { href: "/placar", rotulo: "Placar", emoji: "🏆" },
-  { href: "/jogos", rotulo: "Todos os jogos", emoji: "🎲" },
+  { href: "/jogos", rotulo: "Todos os jogos", emoji: "🃏" },
+  { href: "/tabuleiro", rotulo: "Tabuleiro online", emoji: "🎲" },
 ];
 
 function Logo({ aoNavegar }: { aoNavegar?: () => void }) {
@@ -37,10 +38,25 @@ function BotaoSom() {
   );
 }
 
+/**
+ * O link ativo depende da URL. Em rotas com parâmetro livre (ex: /tabuleiro/ABCD) a URL só existe
+ * na hora do pedido, então a navegação sem destaque entra no shell estático e o destaque chega depois.
+ */
 function Navegacao({ aoNavegar }: { aoNavegar?: () => void }) {
-  const caminho = usePathname();
+  return (
+    <Suspense fallback={<ListaNavegacao caminho={null} aoNavegar={aoNavegar} />}>
+      <NavegacaoAtiva aoNavegar={aoNavegar} />
+    </Suspense>
+  );
+}
+
+function NavegacaoAtiva({ aoNavegar }: { aoNavegar?: () => void }) {
+  return <ListaNavegacao caminho={usePathname()} aoNavegar={aoNavegar} />;
+}
+
+function ListaNavegacao({ caminho, aoNavegar }: { caminho: string | null; aoNavegar?: () => void }) {
   const item = (href: string, emoji: string, rotulo: string) => {
-    const ativo = href === "/" ? caminho === "/" : caminho === href || caminho.startsWith(href + "/");
+    const ativo = caminho !== null && (href === "/" ? caminho === "/" : caminho === href || caminho.startsWith(href + "/"));
     return (
       <li key={href}>
         <Link

@@ -38,6 +38,21 @@ export default function Inicio() {
 
       <div className="mx-auto w-full max-w-3xl px-4 pb-16 sm:px-6">
         <ResumoGrupo />
+        <Link
+          href="/tabuleiro"
+          className="mt-6 flex items-center gap-4 rounded-3xl border border-pipoca/40 bg-gradient-to-r from-pipoca/15 to-laranja/10 p-4 transition hover:border-pipoca active:scale-[0.99]"
+        >
+          <span className="text-4xl" aria-hidden>
+            🎲
+          </span>
+          <span className="flex-1">
+            <span className="block font-display text-xl font-bold">Tabuleiro online</span>
+            <span className="block text-sm text-apagado">Magnata da Medicina e Trilha: tabuleiro na TV, dado no celular de cada um.</span>
+          </span>
+          <span className="font-display text-xl text-pipoca" aria-hidden>
+            →
+          </span>
+        </Link>
         <h2 className="mb-3 mt-8 font-display text-2xl font-bold">Escolhe o jogo</h2>
         <GradeJogos />
       </div>

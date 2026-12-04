@@ -1,0 +1,13 @@
+# Pipokinha 🍿
+# Uma instância só: as salas do tabuleiro online ficam na memória do processo.
+services:
+  pipokinha:
+    build: .
+    image: pipokinha:latest
+    container_name: pipokinha
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+    ports:
+      # só localhost: quem expõe pra internet é o nginx da VPS
+      - "127.0.0.1:3150:3000"
